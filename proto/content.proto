@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package tritontube;
+
+option go_package = "internal/proto;proto";
+
+service VideoContentService {
+  rpc ReadFile(ReadFileRequest) returns (ReadFileResponse);
+  rpc WriteFile(WriteFileRequest) returns (WriteFileResponse);
+  rpc ListFiles(ListFilesRequest) returns (ListFilesResponse);
+  rpc DeleteFile(DeleteFileRequest) returns (DeleteFileResponse);
+}
+
+message ReadFileRequest {
+  string video_id = 1;
+  string filename = 2;
+}
+
+message ReadFileResponse {
+  bytes data = 1;
+}
+
+message WriteFileRequest {
+  string video_id = 1;
+  string filename = 2;
+  bytes data = 3;
+}
+
+message WriteFileResponse {}
+
+message ListFilesRequest {
+  string video_id = 1;
+}
+
+message ListFilesResponse {
+  repeated string filenames = 1;
+}
+
+
+message DeleteFileRequest {
+  string video_id = 1;
+  string filename = 2;
+}
+
+message DeleteFileResponse {}
